@@ -1,8 +1,13 @@
-import { Team } from "../app.js";
+import { ErrorRepository } from "../app.js";
 
-test("добавление в команду", () => {
-  const team = new Team();
-  const char1 = { name: "Мечник" };
-  team.add(char1);
-  expect(team.members.has(char1)).toBe(true);
+test("существующая ошибка", () => {
+  const repo = new ErrorRepository();
+  const result = repo.translate(404);
+  expect(result).toBe("Not found");
+});
+
+test("несуществующая ошибка", () => {
+  const repo = new ErrorRepository();
+  const result = repo.translate(405);
+  expect(result).toBe("Unknown error");
 });
